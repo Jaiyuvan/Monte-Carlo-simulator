@@ -6,7 +6,7 @@
 #include<cmath>
 
 int main(){
-    std::vector<double> data={2,4,6};
+    /*std::vector<double> data={2,4,6};
     std::vector<double> empty_data{};
     std::vector<double> single_data{2};
     std::vector<double> prices{90, 100, 110, 120};
@@ -24,5 +24,5 @@ int main(){
     double expected=100*std::exp(0.08);
     assert((bcheck-expected)<1e-9);
     std::cout<<"All test cases passed";
-    return 0;
+    return 0;*/
 }

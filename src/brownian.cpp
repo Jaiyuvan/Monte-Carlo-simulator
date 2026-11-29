@@ -1,10 +1,27 @@
 #include"brownian.hpp"
+#include"statistics.hpp"
 #include"csv_parser.hpp"
+
 //Generating numbers in normal distribution
 void random_number(std::vector<double>& data, int size,std::mt19937& engine,std::normal_distribution<double>& dist) {
     for (size_t i = 0; i < size; i++) {
         data.push_back(dist(engine));
     }
+}
+//Uses log(close/open)
+double volality_calculator(){
+    std::vector<double> log_returns;
+    std::ifstream file ("data/previous_data.csv");
+    std::vector<StockData> previous_data=parser(file);
+    for (int i=0;i<previous_data.size();i++){
+            double daily_returns=std::log((previous_data[i].close)/(previous_data[i].open));
+            log_returns.push_back(daily_returns);
+    }
+    double mean_returns=mean(log_returns);
+    double variance_returns=variance(log_returns,mean_returns);
+    double volality=std::sqrt(variance_returns)*std::sqrt(252);
+    return volality;   
+
 }
 // Uses drift and volality to simulate future prices
 double brownian_model(double z,double volatility,double growth_rate,double time,double current_price){
@@ -20,10 +37,10 @@ double brownian_model(double z,double volatility,double growth_rate,double time,
 std::vector<double> future_price(const std::vector<double>& data,double initial_price){
     //right now initial price of the asset is 100
     std::vector<double> future_prices{initial_price};
-    
+    double volatility=volality_calculator();
     for (size_t i=0;i<data.size();i++){
         double current_price=future_prices.back();
-        double k=brownian_model(data[i],0.5,0.05,1.0/252.0,current_price);
+        double k=brownian_model(data[i],volatility,0.05,1.0/252.0,current_price);
         future_prices.push_back(k);
     }
     return future_prices;

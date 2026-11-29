@@ -20,6 +20,8 @@ add_executable(UnitTests
 tests/tests.cpp
 src/brownian.cpp
 src/statistics.cpp
+src/csv_parser.cpp
+src/csv_export.cpp
 )
 
 target_include_directories(UnitTests PRIVATE  

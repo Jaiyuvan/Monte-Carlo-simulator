@@ -3,9 +3,11 @@
 #include "csv_parser.hpp"
 #include "csv_export.hpp"
 #include "benchmark.hpp"
+#include<random>
 #include<iostream>
 int main(){
-    std::mt19937 engine(42);
+    std::random_device rd;
+    std::mt19937 engine(rd());
     std::normal_distribution<double> dist(0.0,1.0);
     std::ifstream file("data/sample.csv");
     if (!file.is_open()){
@@ -15,13 +17,13 @@ int main(){
     clearinFile.close();
     std::vector<StockData> open_prices=parser(file);
     struct Timer exporting_timer;
-    //
+    //Used for simulating different path for stock
     for (size_t i=0;i<open_prices.size();i++){
         std::vector<double>prices={};
         std::ofstream file("data/csv_export.csv",std::ios::app);
         file<<"Stock "<<i+1<<"\n";
         file.close();
-        for (size_t j=0;j<100;j++){
+        for (size_t j=0;j<1000;j++){
             prices=simulator(engine,dist,open_prices[i].open);
             csv_export(prices);
         }    

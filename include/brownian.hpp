@@ -14,6 +14,6 @@ double brownian_model(
     double time,
     double current_price
 );
-
+double volality_calculator();
 std::vector<double> simulator(std::mt19937& engine,std::normal_distribution<double>& dist,double initial_price);
 
