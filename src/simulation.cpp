@@ -13,8 +13,6 @@ int main(){
 
 
 
-
-
     //For clearing old generated data
     std::ofstream clearinFile("../data/csv_export.csv");
     clearinFile.close();
@@ -23,17 +21,11 @@ int main(){
     std::ifstream file("../data/sample.csv");
     struct returns_data historical_return_data;
     if (!file.is_open()){
-            std::cerr<<"Could not open the file";
+            std::cerr<<"Could not open the historical data file";
     }
     std::vector<StockData> historical_data=parser(file);
     historical_return_data=returns_calculator(historical_data);
-    std::cout<<historical_return_data.mean_returns;
-
-
-
-
-
-    
+    std::cout<<historical_return_data.mean_returns;  
 
 
 
