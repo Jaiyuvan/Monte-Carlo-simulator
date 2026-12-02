@@ -9,6 +9,7 @@ src/simulation.cpp
 src/brownian.cpp
 src/csv_parser.cpp
 src/csv_export.cpp
+src/previous_data.cpp
 )
 
 target_include_directories(MonteCarlosimulator
@@ -22,6 +23,7 @@ src/brownian.cpp
 src/statistics.cpp
 src/csv_parser.cpp
 src/csv_export.cpp
+src/previous_data.cpp
 )
 
 target_include_directories(UnitTests PRIVATE  

@@ -135,6 +135,17 @@ std::vector<StockData> parser(std::ifstream& csv_file)
             annual_market_data.push_back(std::move(stockInfo));
     }
 }
+    for (size_t i = 0;i < annual_market_data.size(); i++)
+{
+    const auto& stock = annual_market_data[i];
 
+    std::cout << stock.date << " "
+              << stock.ticker << " "
+              << stock.open << " "
+              << stock.high << " "
+              << stock.low << " "
+              << stock.close << " "
+              << stock.volume << '\n';
+    }
     return annual_market_data;
 }

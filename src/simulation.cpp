@@ -3,28 +3,50 @@
 #include "csv_parser.hpp"
 #include "csv_export.hpp"
 #include "benchmark.hpp"
+#include "previous_data.hpp"
 #include<random>
 #include<iostream>
 int main(){
     std::random_device rd;
     std::mt19937 engine(rd());
     std::normal_distribution<double> dist(0.0,1.0);
-    std::ifstream file("data/sample.csv");
+
+
+
+
+
+    //For clearing old generated data
+    std::ofstream clearinFile("../data/csv_export.csv");
+    clearinFile.close();
+
+    struct Timer exporting_timer;
+    std::ifstream file("../data/sample.csv");
+    struct returns_data historical_return_data;
     if (!file.is_open()){
             std::cerr<<"Could not open the file";
     }
-    std::ofstream clearinFile("data/csv_export.csv");
-    clearinFile.close();
-    std::vector<StockData> open_prices=parser(file);
-    struct Timer exporting_timer;
+    std::vector<StockData> historical_data=parser(file);
+    historical_return_data=returns_calculator(historical_data);
+    std::cout<<historical_return_data.mean_returns;
+
+
+
+
+
+    
+
+
+
+
+
     //Used for simulating different path for stock
-    for (size_t i=0;i<open_prices.size();i++){
+    for (size_t i=0;i<1;i++){
         std::vector<double>prices={};
-        std::ofstream file("data/csv_export.csv",std::ios::app);
+        std::ofstream file("../data/csv_export.csv",std::ios::app);
         file<<"Stock "<<i+1<<"\n";
         file.close();
         for (size_t j=0;j<1000;j++){
-            prices=simulator(engine,dist,open_prices[i].open);
+            prices=simulator(engine,dist,historical_data[i].open,historical_return_data);
             csv_export(prices);
         }    
 }
