@@ -6,4 +6,4 @@ double mean(const std::vector<double>& data);
 double variance(const std::vector<double>& data, double avg);
 std::vector<double> future_price(const std::vector<double>& data);
 double empricalProbability(const std::vector<double>& data,double min_price);
-double theoriticalProbability(double threshold,double initial_price,double volatility,double drift,double time);
+double theoriticalProbability(double initial_price,double threshold,double volatility,double drift,double time);

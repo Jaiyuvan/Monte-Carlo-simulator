@@ -34,7 +34,7 @@ double empricalProbability(const std::vector<double>& data,double min_price){
     double p=static_cast<double>(counter)/data.size();
     return p;
 }
-double theoriticalProbability(double threshold,double initial_price,double volatility,double drift,double time){
+double theoriticalProbability(double initial_price,double threshold,double volatility,double drift,double time){
     
     double thre_init=std::log(threshold/initial_price);
     double k = (drift- (volatility*volatility)/2)*time;

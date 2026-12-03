@@ -8,6 +8,7 @@
 *.dll
 *.lib
 *.pdb
+*.csv
 
 # Build directories
 build/
@@ -16,4 +17,4 @@ cmake-build-*/
 # IDE settings
 .vscode/
 
-data/sp500.csv
+data/

@@ -14,7 +14,7 @@ std::vector<StockData> parser(std::ifstream& csv_file)
     std::vector<StockData> annual_market_data;
     //Parse each line
     {
-    struct Timer time;
+
     while (std::getline(csv_file, line))
     {
         StockData stockInfo{};
@@ -138,14 +138,6 @@ std::vector<StockData> parser(std::ifstream& csv_file)
     for (size_t i = 0;i < annual_market_data.size(); i++)
 {
     const auto& stock = annual_market_data[i];
-
-    std::cout << stock.date << " "
-              << stock.ticker << " "
-              << stock.open << " "
-              << stock.high << " "
-              << stock.low << " "
-              << stock.close << " "
-              << stock.volume << '\n';
     }
     return annual_market_data;
 }
